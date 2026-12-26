@@ -7,7 +7,7 @@ from http.client import HTTPException
 from CRABClient.UserUtilities import config
 config = config()
 
-date = '2026_05_30'
+date = '2026_06_11'
 config.section_("General")
 config.General.workArea = 'crab_projects/'+date
 config.General.transferOutputs = True
@@ -24,12 +24,12 @@ config.Data.splitting = 'FileBased'
 config.Data.unitsPerJob = 5
 config.Data.publication = False
 config.Data.allowNonValidInputDataset = True
-config.Data.inputDBS = 'phys03'
+config.Data.inputDBS = 'global'
 
 config.section_('Site')
 config.Site.storageSite = 'T2_CH_CERN'
 config.Data.ignoreLocality = True
-config.Site.whitelist = ['T1_US_*', 'T2_US_Caltech', 'T2_US_Wisconsin', 'T2_US_Nebraska', 'T2_US_Purdue', 'T2_US_UCSD', 'T2_CH_CERN']
+config.Site.whitelist = ['T1_US_*', 'T2_US_*', 'T1_DE_*', 'T2_FR_*', 'T2_CH_CERN']
 
 def submit(config):
     try:
@@ -44,10 +44,10 @@ def submit(config):
 #############################################################################################
 
 dataMap = {}
-dataMap["DoubleElectron_FlatPt1To500_RealEcalIC"] = { "PD": "" }
-dataMap["DoublePhoton_FlatPt10To500_RealEcalIC"] = { "PD": "" }
-dataMap["DoubleElectron_FlatPt1To500_IdealEcalIC"] = { "PD": "" }
-dataMap["DoublePhoton_FlatPt10To500_IdealEcalIC"] = { "PD": "" }
+dataMap["DoubleElectron_FlatPt1To500_RealEcalIC"] = { "PD": "/EE_FlatPT-1to500_TuneCP5_5p36TeV_Pythia8PtGun/HINPbPbWinter25MiniAOD-151X_mcRun3_2025_realistic_HI_v5-v4/MINIAODSIM" }
+dataMap["DoublePhoton_FlatPt10To500_RealEcalIC"] = { "PD": "/GG_FlatPT-10to500_TuneCP5_5p36TeV_Pythia8PtGun/HINPbPbWinter25MiniAOD-151X_mcRun3_2025_realistic_HI_v5-v4/MINIAODSIM" }
+dataMap["DoubleElectron_FlatPt1To500_IdealEcalIC"] = { "PD": "/EE_FlatPT-1to500_TuneCP5_5p36TeV_Pythia8PtGun/HINPbPbWinter25MiniAOD-custom_GT_calib_151X_mcRun3_2025_realistic_HI_v5-v4/MINIAODSIM" }
+dataMap["DoublePhoton_FlatPt10To500_IdealEcalIC"] = { "PD": "/GG_FlatPT-10to500_TuneCP5_5p36TeV_Pythia8PtGun/HINPbPbWinter25MiniAOD-custom_GT_calib_151X_mcRun3_2025_realistic_HI_v5-v4/MINIAODSIM" }
 
 ## Submit the muon PDs
 for key, val in dataMap.items():

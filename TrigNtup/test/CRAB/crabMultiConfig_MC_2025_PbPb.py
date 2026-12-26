@@ -7,7 +7,7 @@ from http.client import HTTPException
 from CRABClient.UserUtilities import config
 config = config()
 
-date = '2026_05_30'
+date = '2026_06_11'
 config.section_("General")
 config.General.workArea = 'crab_projects/'+date
 config.General.transferOutputs = True
@@ -24,7 +24,7 @@ config.Data.splitting = 'FileBased'
 config.Data.unitsPerJob = 5
 config.Data.publication = False
 config.Data.allowNonValidInputDataset = True
-config.Data.inputDBS = 'phys03'
+config.Data.inputDBS = 'global'
 
 config.section_('Site')
 config.Site.storageSite = 'T2_CH_CERN'
@@ -44,10 +44,10 @@ def submit(config):
 #############################################################################################
 
 dataMap = {}
-dataMap["DoubleElectron_FlatPt1To500_RealEcalIC"] = { "PD": "/PGUN_5p36TeV_2025Run3/anstahll-DoubleElectron_FlatPt1To500_PGUN_Hydjet_2025Run3_RECO_2026_05_18-c6623d3023c4114db01c31530b55bb1d/USER" }
-dataMap["DoublePhoton_FlatPt10To500_RealEcalIC"] = { "PD": "/PGUN_5p36TeV_2025Run3/anstahll-DoublePhoton_FlatPt10To500_PGUN_Hydjet_2025Run3_RECO_2026_05_18-c6623d3023c4114db01c31530b55bb1d/USER" }
-dataMap["DoubleElectron_FlatPt1To500_IdealEcalIC"] = { "PD": "/PGUN_5p36TeV_2025Run3/anstahll-DoubleElectron_FlatPt1To500_ECALIdealIC_PGUN_Hydjet_2025Run3_RECO_2026_05_18-9ad59e89599883474d9e8143e1d0682b/USER" }
-dataMap["DoublePhoton_FlatPt10To500_IdealEcalIC"] = { "PD": "/PGUN_5p36TeV_2025Run3/anstahll-DoublePhoton_FlatPt10To500_ECALIdealIC_PGUN_Hydjet_2025Run3_RECO_2026_05_18-9ad59e89599883474d9e8143e1d0682b/USER" }
+dataMap["DoubleElectron_FlatPt1To500_RealEcalIC"] = { "PD": "/EE_FlatPT-1to500_TuneCP5_5p36TeV_Pythia8PtGun/HINPbPbWinter25Reco-151X_mcRun3_2025_realistic_HI_v5-v4/AODSIM" }
+dataMap["DoublePhoton_FlatPt10To500_RealEcalIC"] = { "PD": "/GG_FlatPT-10to500_TuneCP5_5p36TeV_Pythia8PtGun/HINPbPbWinter25Reco-151X_mcRun3_2025_realistic_HI_v5-v4/AODSIM" }
+dataMap["DoubleElectron_FlatPt1To500_IdealEcalIC"] = { "PD": "/EE_FlatPT-1to500_TuneCP5_5p36TeV_Pythia8PtGun/HINPbPbWinter25Reco-custom_GT_calib_151X_mcRun3_2025_realistic_HI_v5_ECALIdealIC_v1-v4/AODSIM" }
+dataMap["DoublePhoton_FlatPt10To500_IdealEcalIC"] = { "PD": "/GG_FlatPT-10to500_TuneCP5_5p36TeV_Pythia8PtGun/HINPbPbWinter25Reco-custom_GT_calib_151X_mcRun3_2025_realistic_HI_v5_ECALIdealIC_v1-v4/AODSIM" }
 
 ## Submit the muon PDs
 for key, val in dataMap.items():
